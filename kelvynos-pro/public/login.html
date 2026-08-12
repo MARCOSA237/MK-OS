@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Connexion — MK OS</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .login-wrap { min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--navy); }
+  .login-card { background:white; border-radius:14px; padding:36px; width:360px; box-shadow:0 10px 40px rgba(0,0,0,0.25); }
+  .login-badge {
+  width: 54px;
+  height: 54px;
+  
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  margin-bottom: 14px;
+}
+  .login-title { font-size:19px; font-weight:800; color:var(--navy); margin-bottom:4px; }
+  .login-sub { font-size:12.5px; color:var(--gray); margin-bottom:22px; }
+  .login-card input { width:100%; padding:10px 12px; margin-bottom:12px; border:1px solid #e2e5f0; border-radius:8px; font-size:13.5px; }
+  .login-card button { width:100%; padding:10px; background:var(--navy); color:white; border:none; border-radius:8px; font-size:13.5px; cursor:pointer; }
+  .login-error { color:#dc2626; font-size:12px; margin-bottom:10px; min-height:16px; }
+  .login-toggle { text-align:center; margin-top:14px; font-size:12px; color:var(--gray); cursor:pointer; text-decoration:underline; }
+</style>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-badge">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAMAAABF0y+mAAAAsVBMVEURMlERMlMALE0AJEkAHkMAIkcALUoNL1IAHkIAK1ARM08AHTw8VGiapazS2d/v8Pb8//9ygZMuRFra4uiruL5hbX0AIkoAJkcSMlEAG0JUYXfJ0daOl6EcOVc6T2f///+4wcfx+Pp/jZwMME+irbgaOFEAJ0l4hZLh6es5UGNKX3QAHkYADzrAyMsAHEZMYXAAKUsQN1GosrhCVWZmdIIiP2HO1tQAFENTZXQAADhic4IpuLjIAAAB7klEQVR4AVXNh3KrMBRF0aNLjdwUsI0IRSiU2DTX1P//sGfKa2cKSGv2CPMYI8O0bMdxrSfO8P/sxXK13ohnz9/u9gGTmCcZePiyFlG8WyapyrR+NXM+I+fOYquKMqyIKFVB8KZ9z2Cz5vbB91wHTIKOqnQqY6vqYLbgEDU0/6cqycHaV1XbbIjDzg9z/IfoY10Od9WzkLZk0+sTQrI+6kIJBIfXClPpsLlkLPfEiXB+1hbnJQGgy8UZ0U4S3m+jHmZU7Lmt4wCOp67NAxnVqia6CRuBfiEEd1GyMFPFgLm5zhYS5mYHTyBnt/eP7PNLfIylcRcJB8woRq1DUN15yvPjbMRQx3sA1vWKL90/UHxf1abtBqSVWjgS2F+3qIXJqNYNifsD+1R4QsQWB6xtAU/w/IEufZ37Bx5FF/2IJAfcKEagv2hARmgGVOr4+ZG5gKm/YHbXvXPSAYN8YHNUV5eW6sumWpxh/+jKyQNgxH0eVBIUXHiYZQ3gHuI92IzTHxicVNwI8mmnPMIfnMbDdWZyAP324DryX2SyLTQNd0C49u3zv+i0K5U+DSFk7ka6Dgkz5lYZifQMOZbIw5XKlovv7mqdDfOyElFC+DPep5k6rPxr/7OKhH8Pc/A/KDk1l7dsHX9GXXzsiUlIAL8AT7E8KTd7QnQAAAAASUVORK5CYII=" alt="" style="width:100%; height:100%; object-fit:contain;">
+</div>
+      <div class="login-title" id="title">Connexion à MK OS</div>
+      <div class="login-sub" id="sub">Milo &amp; Kelvyn SARL</div>
+      <div class="login-error" id="error"></div>
+      <input type="email" id="email" placeholder="Adresse e-mail" />
+      <input type="password" id="password" placeholder="Mot de passe" />
+      <button id="submit">Se connecter</button>
+      <div class="login-toggle" id="toggle" style="display:none;"></div>
+    </div>
+  </div>
+  <script>
+    let mode = "login"; // ou "setup" si aucun compte n'existe encore
+
+    async function checkSetup() {
+      const res = await fetch("/api/auth/needs-setup");
+      const data = await res.json();
+      if (data.needsSetup) {
+        mode = "setup";
+        document.getElementById("title").textContent = "Créer le compte administrateur";
+        document.getElementById("sub").textContent = "Première utilisation — ce compte aura tous les droits";
+        document.getElementById("submit").textContent = "Créer le compte";
+      }
+    }
+    checkSetup();
+
+    document.getElementById("submit").onclick = async () => {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const errorEl = document.getElementById("error");
+      errorEl.textContent = "";
+
+      const url = mode === "setup" ? "/api/auth/setup" : "/api/auth/login";
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        errorEl.textContent = data.error || "Erreur";
+        return;
+      }
+
+      if (mode === "setup") {
+        // Compte créé : on connecte immédiatement avec les mêmes identifiants
+        await fetch("/api/auth/login", {
+          method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
+          body: JSON.stringify({ email, password }),
+        });
+      }
+      window.location.href = "/index.html";
+    };
+  </script>
+</body>
+</html>

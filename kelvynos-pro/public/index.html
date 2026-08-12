@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MK OS — Milo &amp; Kelvyn SARL</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAMAAABF0y+mAAAAsVBMVEURMlERMlMALE0AJEkAHkMAIkcALUoNL1IAHkIAK1ARM08AHTw8VGiapazS2d/v8Pb8//9ygZMuRFra4uiruL5hbX0AIkoAJkcSMlEAG0JUYXfJ0daOl6EcOVc6T2f///+4wcfx+Pp/jZwMME+irbgaOFEAJ0l4hZLh6es5UGNKX3QAHkYADzrAyMsAHEZMYXAAKUsQN1GosrhCVWZmdIIiP2HO1tQAFENTZXQAADhic4IpuLjIAAAB7klEQVR4AVXNh3KrMBRF0aNLjdwUsI0IRSiU2DTX1P//sGfKa2cKSGv2CPMYI8O0bMdxrSfO8P/sxXK13ohnz9/u9gGTmCcZePiyFlG8WyapyrR+NXM+I+fOYquKMqyIKFVB8KZ9z2Cz5vbB91wHTIKOqnQqY6vqYLbgEDU0/6cqycHaV1XbbIjDzg9z/IfoY10Od9WzkLZk0+sTQrI+6kIJBIfXClPpsLlkLPfEiXB+1hbnJQGgy8UZ0U4S3m+jHmZU7Lmt4wCOp67NAxnVqia6CRuBfiEEd1GyMFPFgLm5zhYS5mYHTyBnt/eP7PNLfIylcRcJB8woRq1DUN15yvPjbMRQx3sA1vWKL90/UHxf1abtBqSVWjgS2F+3qIXJqNYNifsD+1R4QsQWB6xtAU/w/IEufZ37Bx5FF/2IJAfcKEagv2hARmgGVOr4+ZG5gKm/YHbXvXPSAYN8YHNUV5eW6sumWpxh/+jKyQNgxH0eVBIUXHiYZQ3gHuI92IzTHxicVNwI8mmnPMIfnMbDdWZyAP324DryX2SyLTQNd0C49u3zv+i0K5U+DSFk7ka6Dgkz5lYZifQMOZbIw5XKlovv7mqdDfOyElFC+DPep5k6rPxr/7OKhH8Pc/A/KDk1l7dsHX9GXXzsiUlIAL8AT7E8KTd7QnQAAAAASUVORK5CYII=" alt="" style="width:100%; height:100%; object-fit:contain;"></div>
+        <div>
+          <div class="brand-name">MK OS</div>
+          <div class="brand-sub">Milo &amp; Kelvyn SARL</div>
+        </div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="sidebar-footer">Système connecté — données en temps réel</div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <div class="topbar-eyebrow">Milo &amp; Kelvyn SARL</div>
+          <div class="topbar-title" id="pageTitle">Vue d'ensemble</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div style="font-size:11.5px; color:var(--gray);" id="userBadge">…</div>
+          <button class="small-btn" onclick="logout()">Déconnexion</button>
+        </div>
+      </header>
+      <main id="content" class="content"></main>
+    </div>
+  </div>
+
+  <!-- Assistant conversationnel — disponible en continu sur toutes les pages -->
+  <div id="chatBubble" class="chat-bubble" onclick="toggleChat()">💬</div>
+  <div id="chatPanel" class="chat-panel" style="display:none;">
+    <div class="chat-header">
+      <div>
+        <div class="chat-title">Assistant KELVYN OS</div>
+        <div class="chat-status" id="chatStatus">● disponible</div>
+      </div>
+      <button class="chat-close" onclick="toggleChat()">✕</button>
+    </div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <div class="chat-input-row">
+      <input id="chatInput" placeholder="Posez une question..." onkeydown="if(event.key==='Enter') sendChat()" />
+      <button onclick="sendChat()">➤</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

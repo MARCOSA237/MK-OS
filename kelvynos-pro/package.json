@@ -1,0 +1,15 @@
+{
+  "name": "kelvyn-os-pro",
+  "version": "1.0.0",
+  "description": "Systeme analytique KELVYN OS - version complete (ML entraine, base de donnees, comptes utilisateurs, alertes email/SMS reelles)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "train": "node scripts/train-model.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
